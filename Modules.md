@@ -106,6 +106,7 @@ public class ModuleEffectBlink extends Module implements ITargettable {
     }
 
     @Override
+// This method is added from ITargettable. Do whatever you need to do here if you need a target location to run the spell at.
     public boolean run(@NotNull World world, @Nullable EntityLivingBase caster, @NotNull Vec3d target) {
 	    if (caster != null) {
 		    Utils.blink(caster, target.distanceTo(caster.getPositionVector()));
@@ -115,6 +116,7 @@ public class ModuleEffectBlink extends Module implements ITargettable {
     }
 
     @Override
+// This method is added from ITargettable. Do whatever you need to do here if you need a target entity to run the spell on.
     public boolean run(@NotNull World world, @Nullable EntityLivingBase caster, @NotNull Entity target) {
 	    if (caster != null) {
 		    Utils.blink(caster, target.getPositionVector().distanceTo(caster.getPositionVector()));
@@ -125,6 +127,9 @@ public class ModuleEffectBlink extends Module implements ITargettable {
 
     @NotNull
     @Override
+// THIS IS NOT AN OPTIONAL THING TO OVERRIDE.
+// To make a functional Module class, you NEED to override the copy() method.
+// Set the return type to the class itself and copy the below code by readjusted to your (this) module class.
     public ModuleEffectBlink copy() {
         ModuleEffectBlink module = new ModuleEffectBlink();
         module.deserializeNBT(serializeNBT());
