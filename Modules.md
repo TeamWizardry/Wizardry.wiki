@@ -124,5 +124,4 @@ public class ModuleEffectBlink extends Module implements ITargettable {
 	    process(module);
 	    return module;
     }
-}
-`
+}`
