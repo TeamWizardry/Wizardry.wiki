@@ -26,150 +26,153 @@ Modifiers fit anywhere, but will only ever be effective on a module if the modul
 
 ## **MODIFIER CLASS STRUCTURE:**
 ***
-```java
-package com.teamwizardry.wizardry.common.module.effects;
+    package com.teamwizardry.wizardry.common.module.effects;
 
-import com.teamwizardry.wizardry.api.spell.ITargettable;
-import com.teamwizardry.wizardry.api.spell.Module;
-import com.teamwizardry.wizardry.api.spell.ModuleType;
-import com.teamwizardry.wizardry.api.spell.RegisterModule;
-import com.teamwizardry.wizardry.api.util.Utils;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+    import com.teamwizardry.wizardry.api.spell.ITargettable;
+    import com.teamwizardry.wizardry.api.spell.Module;
+    import com.teamwizardry.wizardry.api.spell.ModuleType;
+    import com.teamwizardry.wizardry.api.spell.RegisterModule;
+    import com.teamwizardry.wizardry.api.util.Utils;
+    import net.minecraft.entity.Entity;
+    import net.minecraft.entity.EntityLivingBase;
+    import net.minecraft.init.Items;
+    import net.minecraft.item.ItemStack;
+    import net.minecraft.util.math.Vec3d;
+    import net.minecraft.world.World;
+    import org.jetbrains.annotations.NotNull;
+    import org.jetbrains.annotations.Nullable;
 
-import java.awt.*;
+    import java.awt.*;
 
-@RegisterModule // Annotate your module class with this to register it.
- // Class has to extend Module. Module can OPTIONALLY implement ITargettable to mark this module as "position specific"; IE: Accurate positioning and target is essential.
-public class ModuleEffectBlink extends Module implements ITargettable {
+    @RegisterModule // Annotate your module class with this to register it.
+    // Class has to extend Module. Module can OPTIONALLY implement ITargettable to mark this module as "position specific"; IE: Accurate positioning and target is essential.
+    public class ModuleEffectBlink extends Module implements ITargettable {
 
- // Class has to have an empty constructor.
-    public ModuleEffectBlink() {}
+        // Class has to have an empty constructor.
+        public ModuleEffectBlink() {}
 
-    @NotNull
-    @Override
- // The Itemstack to identify this module by during crafting of the spell.
-    public ItemStack getRequiredStack() {
-        return new ItemStack(Items.CHORUS_FRUIT_POPPED);
-    }
+        @NotNull
+        @Override
+        // The Itemstack to identify this module by during crafting of the spell.
+        public ItemStack getRequiredStack() {
+            return new ItemStack(Items.CHORUS_FRUIT_POPPED);
+        }
 
-	@Override
- // The general color of the module. Used in particle effects.
-	public Color getColor() {
-		return Color.MAGENTA;
-	}
+        @Override
+        // The general color of the module. Used in particle effects.
+        public Color getColor() {
+            return Color.MAGENTA;
+        }
 
-	@NotNull
-	@Override
- // The type of module. IE: if it's an effect, modifier, event, or shape. This one is an effect
-    public ModuleType getModuleType() {
-        return ModuleType.EFFECT;
-    }
+        @NotNull
+        @Override
+        // The type of module. IE: if it's an effect, modifier, event, or shape. This one is an effect
+        public ModuleType getModuleType() {
+            return ModuleType.EFFECT;
+        }
 
-    @NotNull
-    @Override
- // The internal string ID to identify this module by. This string is used for serializing/deserializing.
-    public String getID() {
-        return "effect_blink";
-    }
+        @NotNull
+        @Override
+        // The internal string ID to identify this module by. This string is used for serializing/deserializing.
+        public String getID() {
+            return "effect_blink";
+        }
 
-    @NotNull
-    @Override
-// The readable name of the spell. Used in the worktable and pearl itemstack naming.
-    public String getReadableName() { 
-        return "Blink";
-    }
+        @NotNull
+        @Override
+        // The readable name of the spell. Used in the worktable and pearl itemstack naming.
+        public String getReadableName() {
+            return "Blink";
+        }
 
-    @NotNull
-    @Override
- // The description of the module. Mainly what it does. Used in the worktable.
+        @NotNull
+        @Override
+        // The description of the module. Mainly what it does. Used in the worktable.
         return "Will teleport the target to the position of the spell";
-    public String getDescription() {
-    }
+        public String getDescription() {}
 
-    @Override
- // The amount of mana to consume per cast. 300 is an ok number. Beginners start with a default of ~100 unless modified by a pack author. 
-    public double getManaToConsume() {
-	    return 300;
-    }
+        @Override
+        // The amount of mana to consume per cast. 300 is an ok number. Beginners start with a default of ~100 unless modified by a pack author. 
+        public double getManaToConsume() {
+            return 300;
+        }
 
-    @Override
-// The amount of burnout to fill per cast. 200 is an ok number. Beginners start with a default of ~100 unless modified by a pack author. 
-    public double getBurnoutToFill() {
-	    return 200;
-    }
+        @Override
+        // The amount of burnout to fill per cast. 200 is an ok number. Beginners start with a default of ~100 unless modified by a pack author. 
+        public double getBurnoutToFill() {
+            return 200;
+        }
 
-    @Override
-// This method is added from ITargettable. Do whatever you need to do here if you need a target location to run the spell at.
-    public boolean run(@NotNull World world, @Nullable EntityLivingBase caster, @NotNull Vec3d target) {
-	    if (caster != null) {
-		    Utils.blink(caster, target.distanceTo(caster.getPositionVector()));
-		    return true;
-	    }
-	    return false;
-    }
+        @Override
+        // This method is added from ITargettable. Do whatever you need to do here if you need a target location to run the spell at.
+        public boolean run(@NotNull World world, @Nullable EntityLivingBase caster, @NotNull Vec3d target) {
+            if (caster != null) {
+                Utils.blink(caster, target.distanceTo(caster.getPositionVector()));
+                return true;
+            }
+            return false;
+        }
 
-    @Override
-// This method is added from ITargettable. Do whatever you need to do here if you need a target entity to run the spell on.
-    public boolean run(@NotNull World world, @Nullable EntityLivingBase caster, @NotNull Entity target) {
-	    if (caster != null) {
-		    Utils.blink(caster, target.getPositionVector().distanceTo(caster.getPositionVector()));
-		    return true;
-	    }
-	    return false;
-    }
+        @Override
+        // This method is added from ITargettable. Do whatever you need to do here if you need a target entity to run the spell on.
+        public boolean run(@NotNull World world, @Nullable EntityLivingBase caster, @NotNull Entity target) {
+            if (caster != null) {
+                Utils.blink(caster, target.getPositionVector().distanceTo(caster.getPositionVector()));
+                return true;
+            }
+            return false;
+        }
 
-    @NotNull
-    @Override
-// THIS IS NOT AN OPTIONAL THING TO OVERRIDE.
-// To make a functional Module class, you NEED to override the copy() method.
-// Set the return type to the class itself and copy the below code by readjusted to your (this) module class.
-    public ModuleEffectBlink copy() {
-        ModuleEffectBlink module = new ModuleEffectBlink();
-        module.deserializeNBT(serializeNBT());
-	    process(module);
-	    return module;
+        @NotNull
+        @Override
+        // THIS IS NOT AN OPTIONAL THING TO OVERRIDE.
+        // To make a functional Module class, you NEED to override the copy() method.
+        // Set the return type to the class itself and copy the below code by readjusted to your (this) module class.
+        public ModuleEffectBlink copy() {
+            ModuleEffectBlink module = new ModuleEffectBlink();
+            module.deserializeNBT(serializeNBT());
+            process(module);
+            return module;
+        }
     }
-}```
 
 **Extra things about Modules:**
+
 You can override this:
-```java
-	public int getChargeUpTime() {
-		return <AMOUNT IN TICKS. ~50 is a average>;
-	}```
+
+    public int getChargeUpTime() {
+        return <AMOUNT IN TICKS. ~50 is average> ;
+    }
+
 to make the pearl holder act like a bow's charge up for the amount of ticks provided and then cast the spell.
 
 You can get the caster's IWizardryCapability by this neat method:
-```java
+
 	@Nullable
 	public IWizardryCapability getCap(EntityLivingBase entity) {
 		if (entity != null && entity instanceof EntityPlayer)
 			return WizardryCapabilityProvider.get((EntityPlayer) entity);
 		return null;
-	}```
+	}
+
 You simple call getCap(EntityLivingBase) and it'll return a nullable cap. Don't forget to check for the null.
 
 To add a particle effect to your module, you can override the following:
-```java
-	public void runClient(@NotNull World world, @Nullable ItemStack stack, @Nullable EntityLivingBase caster, @NotNull Vec3d pos) ```
+
+	public void runClient(@NotNull World world, @Nullable ItemStack stack, @Nullable EntityLivingBase caster, @NotNull Vec3d pos)
+
 This method is run client side. You can run all your particles and sided shit here.
 
 If your module is a shape module or something that can run the next module in the queue, use this field:
-```java
+
 	@Nullable
-	public Module nextModule = null;```
+	public Module nextModule = null;
+
 The nextModule is the module after your current one that is to be run under the conditions of your current module.
 So, for example, if your module is On Collide block, you can do nextModule.run(...) in your run module based on specific actions like if the raytrace in you On Collide Block actually hit a block.
 
 If you need the final mana cost of the spell or final burnout cost of the spell, you can use these parameters:
-```java
+
 	/**
 	 * The final calculated cost of mana this spell consumes.
 	 */
@@ -178,13 +181,15 @@ If you need the final mana cost of the spell or final burnout cost of the spell,
 	/**
 	 * The final calculated cost of burnout this spell fills.
 	 */
-	public double finalBurnoutCost = 10;```
+	public double finalBurnoutCost = 10;
+
 (10 is just a default).
 These fields represent the final burnout/mana costs AT THAT POINT of the spell. In other words, it's the cost of the spell from your current module and all it's children ONLY. In other other words, the summative amount of mana/burnout from your module, its nextModule, it's nextModule's nextModule, etc...
 
 If you need the percentage of burnout of an ENTITY like the caster/player to multiply by something, you can use:
-```java
+
 	public double calcBurnoutPercent(IWizardryCapability cap) {
 		return ((cap.getMaxBurnout() - cap.getBurnout()) / cap.getMaxBurnout());
-	}```
+	}
+
 This number is between: 0 < x < 1.
