@@ -137,3 +137,54 @@ public class ModuleEffectBlink extends Module implements ITargettable {
 	    return module;
     }
 }```
+
+**Extra things about Modules:**
+You can override this:
+```java
+	public int getChargeUpTime() {
+		return <AMOUNT IN TICKS. ~50 is a average>;
+	}```
+to make the pearl holder act like a bow's charge up for the amount of ticks provided and then cast the spell.
+
+You can get the caster's IWizardryCapability by this neat method:
+```java
+	@Nullable
+	public IWizardryCapability getCap(EntityLivingBase entity) {
+		if (entity != null && entity instanceof EntityPlayer)
+			return WizardryCapabilityProvider.get((EntityPlayer) entity);
+		return null;
+	}```
+You simple call getCap(EntityLivingBase) and it'll return a nullable cap. Don't forget to check for the null.
+
+To add a particle effect to your module, you can override the following:
+```java
+	public void runClient(@NotNull World world, @Nullable ItemStack stack, @Nullable EntityLivingBase caster, @NotNull Vec3d pos) ```
+This method is run client side. You can run all your particles and sided shit here.
+
+If your module is a shape module or something that can run the next module in the queue, use this field:
+```java
+	@Nullable
+	public Module nextModule = null;```
+The nextModule is the module after your current one that is to be run under the conditions of your current module.
+So, for example, if your module is On Collide block, you can do nextModule.run(...) in your run module based on specific actions like if the raytrace in you On Collide Block actually hit a block.
+
+If you need the final mana cost of the spell or final burnout cost of the spell, you can use these parameters:
+```java
+	/**
+	 * The final calculated cost of mana this spell consumes.
+	 */
+	public double finalManaCost = 10;
+
+	/**
+	 * The final calculated cost of burnout this spell fills.
+	 */
+	public double finalBurnoutCost = 10;```
+(10 is just a default).
+These fields represent the final burnout/mana costs AT THAT POINT of the spell. In other words, it's the cost of the spell from your current module and all it's children ONLY. In other other words, the summative amount of mana/burnout from your module, its nextModule, it's nextModule's nextModule, etc...
+
+If you need the percentage of burnout of an ENTITY like the caster/player to multiply by something, you can use:
+```java
+	public double calcBurnoutPercent(IWizardryCapability cap) {
+		return ((cap.getMaxBurnout() - cap.getBurnout()) / cap.getMaxBurnout());
+	}```
+This number is between: 0 < x < 1.
