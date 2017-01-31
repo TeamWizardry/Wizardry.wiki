@@ -138,6 +138,9 @@ Modifiers fit anywhere, but will only ever be effective on a module if the modul
 
 **Extra things about Modules:**
 
+A class can implement IContinuousSpell to have this spell run continuously while it's spell holder acts like a bow's drawback. This is used in the Beam class for example.
+
+
 You can override this:
 
     public int getChargeUpTime() {
