@@ -26,7 +26,7 @@ Modifiers fit anywhere, but will only ever be effective on a module if the modul
 
 ## **MODIFIER CLASS STRUCTURE:**
 ***
-`package com.teamwizardry.wizardry.common.module.effects;
+```package com.teamwizardry.wizardry.common.module.effects;
 
 import com.teamwizardry.wizardry.api.spell.ITargettable;
 import com.teamwizardry.wizardry.api.spell.Module;
@@ -124,4 +124,4 @@ public class ModuleEffectBlink extends Module implements ITargettable {
 	    process(module);
 	    return module;
     }
-}`
+}```
