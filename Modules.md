@@ -1,6 +1,6 @@
 Modules are the 'pieces' that make up every aspect of a spell.
 
-**CONCEPT:**
+## **CONCEPT:**
 
 ***
 There are 4 types of modules: Shape, Event, Effect, Modifier.
@@ -24,10 +24,9 @@ An effect is best run after an event module. For example: On Collide With Block 
 These modules are what modify every module if said module can support it. An Extend modifier module can be passed into a beam module, then the beam will be longer.
 Modifiers fit anywhere, but will only ever be effective on a module if the module actually uses/checks for it.
 
-**MODIFIER CLASS STRUCTURE:**
+## **MODIFIER CLASS STRUCTURE:**
 ***
-`java
-package com.teamwizardry.wizardry.common.module.effects;
+`package com.teamwizardry.wizardry.common.module.effects;
 
 import com.teamwizardry.wizardry.api.spell.ITargettable;
 import com.teamwizardry.wizardry.api.spell.Module;
