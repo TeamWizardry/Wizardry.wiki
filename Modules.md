@@ -45,56 +45,62 @@ import org.jetbrains.annotations.Nullable;
 
 import java.awt.*;
 
-/**
- * Created by LordSaad.
- */
-@RegisterModule
+@RegisterModule // Annotate your module class with this to register it.
+ // Class has to extend Module. Module can OPTIONALLY implement ITargettable to mark this module as "position specific"; IE: Accurate positioning and target is essential.
 public class ModuleEffectBlink extends Module implements ITargettable {
 
-    public ModuleEffectBlink() {
-    }
+ // Class has to have an empty constructor.
+    public ModuleEffectBlink() {}
 
     @NotNull
     @Override
+ // The Itemstack to identify this module by during crafting of the spell.
     public ItemStack getRequiredStack() {
         return new ItemStack(Items.CHORUS_FRUIT_POPPED);
     }
 
 	@Override
+ // The general color of the module. Used in particle effects.
 	public Color getColor() {
 		return Color.MAGENTA;
 	}
 
 	@NotNull
 	@Override
+ // The type of module. IE: if it's an effect, modifier, event, or shape. This one is an effect
     public ModuleType getModuleType() {
         return ModuleType.EFFECT;
     }
 
     @NotNull
     @Override
+ // The internal string ID to identify this module by. This string is used for serializing/deserializing.
     public String getID() {
         return "effect_blink";
     }
 
     @NotNull
     @Override
-    public String getReadableName() {
+// The readable name of the spell. Used in the worktable and pearl itemstack naming.
+    public String getReadableName() { 
         return "Blink";
     }
 
     @NotNull
     @Override
-    public String getDescription() {
+ // The description of the module. Mainly what it does. Used in the worktable.
         return "Will teleport the target to the position of the spell";
+    public String getDescription() {
     }
 
     @Override
+ // The amount of mana to consume per cast. 300 is an ok number. Beginners start with a default of ~100 unless modified by a pack author. 
     public double getManaToConsume() {
 	    return 300;
     }
 
     @Override
+// The amount of burnout to fill per cast. 200 is an ok number. Beginners start with a default of ~100 unless modified by a pack author. 
     public double getBurnoutToFill() {
 	    return 200;
     }
