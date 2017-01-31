@@ -24,7 +24,7 @@ An effect is best run after an event module. For example: On Collide With Block 
 These modules are what modify every module if said module can support it. An Extend modifier module can be passed into a beam module, then the beam will be longer.
 Modifiers fit anywhere, but will only ever be effective on a module if the module actually uses/checks for it.
 
-## **MODIFIER CLASS STRUCTURE:**
+## **MODULE CLASS STRUCTURE:**
 ***
     package com.teamwizardry.wizardry.common.module.effects;
 
@@ -135,6 +135,29 @@ Modifiers fit anywhere, but will only ever be effective on a module if the modul
             return module;
         }
     }
+
+A Modifier module is a little bit different:
+
+Instead of overriding the run methods of a modifier module class, you'll want to first implement IModifier
+
+    public class ModuleModifierExtend extends Module implements IModifier
+
+And then override this:
+
+	@Override
+	public void apply(Module module) { }
+
+The way this works is you get the module that is to be modified by this modifier. To modify this module, you access the attributes hashmap in the module and add x amount of units to your modifier's attribute. Attributes can be found in the Attributes class.
+
+An example of the apply method:
+
+	@Override
+	public void apply(Module module) {
+		int power = 2;
+		module.attributes.setDouble(Attributes.EXTEND, module.attributes.getDouble(Attributes.EXTEND) + power);
+	}
+
+I'm getting the attribute of the module and adding 2 to it here. The attributes can then be accessed from that module's run method if it wants it.
 
 **Extra things about Modules:**
 
